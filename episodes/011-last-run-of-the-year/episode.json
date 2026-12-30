@@ -1,0 +1,22 @@
+{
+  "title": "THE LAST RUN OF THE YEAR",
+  "screenTitle": "The Last Run of the Year",
+  "mission": "The party is across the city and midnight won't wait. Run!",
+  "introNote": "Clear some space and put the drinks down.<br>Play it at 11:35pm, then join the dance party at 11:50",
+  "world": "new-year-city", "bpm": 138, "music": "house", "marker": "runner", "clockStart": 25,
+  "voice": {"opening": ["nye-start", "start-space", "easier"], "win": "finish"},
+  "levels": [
+    {"name": "Out the door", "mood": "street", "speed": 9, "beats": 176, "every": 8, "notice": 2.9, "introBeats": 36, "clearBeats": 28, "after": "Phone, keys, party hat. Breathe in… and out",
+     "pattern": "JUMP LEFT RIGHT DUCK . JUMP LEFT DUCK RIGHT . JUMP DUCK LEFT RIGHT . JUMP DUCK JUMP RIGHT"},
+    {"name": "High street", "mood": "street", "speed": 10.5, "beats": 208, "every": 7, "notice": 2.7, "newMove": "KICK", "clearBeats": 28, "story": "Boot the glitter ball sky high", "after": "Through the market, quick! Breathe in… and out",
+     "pattern": "KICK LEFT RIGHT JUMP . KICK DUCK LEFT KICK . RIGHT JUMP DUCK KICK . LEFT RIGHT KICK DUCK . JUMP KICK LEFT RIGHT JUMP KICK"},
+    {"name": "Night market", "mood": "market", "speed": 11, "beats": 220, "every": 7, "notice": 2.7, "newMove": "PUNCH", "clearBeats": 30, "story": "Punch through the balloon wall", "after": "Over the bridge. Watch the lights! Breathe in… and out", "lines": ["faster"],
+     "pattern": "PUNCH JUMP LEFT RIGHT . PUNCH DUCK KICK JUMP . POSE LEFT PUNCH RIGHT . DUCK JUMP KICK PUNCH . LEFT DUCK POSE JUMP . PUNCH RIGHT KICK"},
+    {"name": "The bridge", "mood": "bridge", "speed": 11.5, "beats": 232, "every": 7, "notice": 2.6, "newMove": "FREEZE", "clearBeats": 30, "story": "Red light means stop dead. Wobble and you owe a forfeit!", "after": "I can hear the music! Breathe in… and out", "lines": ["faster"],
+     "pattern": "JUMP LEFT FREEZE . KICK RIGHT DUCK JUMP . PUNCH FREEZE . LEFT KICK JUMP DUCK . FREEZE . RIGHT PUNCH LEFT KICK . DUCK FREEZE . JUMP KICK"},
+    {"name": "Last mile", "mood": "party", "speed": 13, "beats": 246, "every": 6, "notice": 2.4, "clearBeats": 30, "story": "Give it everything you've got left this year!", "win": "You made it!", "after": "Get your breath back. Tonight's not over", "lines": ["nearly"],
+     "pattern": "KICK LEFT JUMP RIGHT DUCK . PUNCH JUMP KICK LEFT RIGHT . FREEZE . JUMP DUCK PUNCH LEFT . KICK RIGHT JUMP POSE . DUCK LEFT KICK PUNCH . RIGHT JUMP LEFT DUCK . KICK JUMP PUNCH KICK"},
+    {"name": "Cool-down", "mood": "party", "speed": 4, "beats": 124, "introBeats": 6, "clearBeats": 18, "story": "Nice and easy now", "after": "Next: Midnight Dance Party. Press play at 11:50pm!",
+     "calm": [[0, "Walk it off on the spot", "RUN", "cool-down"], [32, "Breathe in… and out", "FREEZE", "breathe"], [60, "Reach up high", "POSE", "stretch"], [90, "Big, slow arm circles", "SWIM"]]}
+  ]
+}
