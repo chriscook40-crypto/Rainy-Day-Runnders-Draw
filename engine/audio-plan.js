@@ -1,6 +1,6 @@
 // Decides which voice line and effect plays when. Files live in assets/audio.
 import { buildTimeline } from './timeline.js';
-const FX = { JUMP: 'jump', DUCK: 'duck', LEFT: 'side', RIGHT: 'side', KICK: 'kick', PUNCH: 'punch', POSE: 'pose', SAVE: 'catch', FREEZE: 'whistle', SWIM: 'bubbles' };
+const FX = { JUMP: 'jump', DUCK: 'duck', LEFT: 'side', RIGHT: 'side', KICK: 'kick', PUNCH: 'punch', POSE: 'pose', SAVE: 'catch', FREEZE: 'whistle', SWIM: 'bubbles', BALANCE: 'pose', BOSS: 'punch' };
 export function audioPlan(ep) {
   const tl = buildTimeline(ep), voice = [], fx = [], b = tl.beat, say = (t, name) => voice.push({ t, name }); let praise = 0;
   const active = tl.levels.filter(l => !l.calm), final = active.at(-1), lines = ep.voice ?? {};
@@ -13,7 +13,8 @@ export function audioPlan(ep) {
     cs.forEach((c, i) => {
       const done = c.t + c.hold, next = cs[i + 1]?.t ?? l.runEnd + 1;
       fx.push({ t: c.t - c.lead, name: 'ready' }, { t: c.t - .05, name: FX[c.move] }, { t: done + .12, name: 'yes' });
-      say(c.t - 1.05, 'move-' + c.move.toLowerCase());          // the word lands about a second before the move
+      say(c.t - 1.05, c.move === 'BOSS' ? 'move-punch' : 'move-' + c.move.toLowerCase());          // the word lands about a second before the move
+      if (c.move === 'BOSS') { for (const k of [2, 4]) { fx.push({ t: c.t + k * b - .05, name: 'punch' }); say(c.t + (k - 2) * b + .12, 'move-punch'); } fx.push({ t: done + .3, name: 'cheer' }); }
       if (c.move === 'KICK') fx.push({ t: c.t + .75, name: 'cheer' });
       if (next - done > 3.4) { // room to talk without covering the next cue
         const extra = next - done > 4.6 && l.lines?.[said];

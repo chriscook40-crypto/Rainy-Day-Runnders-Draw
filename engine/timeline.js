@@ -1,12 +1,13 @@
 // Turns episode.json into exact times. Shared by the picture (browser) and the sound (Node), so they always match.
-export const MOVES = ['JUMP', 'DUCK', 'LEFT', 'RIGHT', 'KICK', 'PUNCH', 'POSE', 'SAVE', 'FREEZE', 'SWIM'];
+export const MOVES = ['JUMP', 'DUCK', 'LEFT', 'RIGHT', 'KICK', 'PUNCH', 'POSE', 'SAVE', 'FREEZE', 'SWIM', 'BALANCE', 'BOSS'];
 export const PACE = 1.15; // how fast objects rush at you, for the whole channel. Cool-downs stay gentle. An episode can set its own "pace"
-export const HOLD = 6; // beats spent standing still after FREEZE
+export const HOLDS = { FREEZE: 6, BALANCE: 4, BOSS: 4 }; // beats a move lasts. BOSS is three punches: on beats 0, 2 and 4
+const STOPS = ['FREEZE', 'BOSS']; // moves where the runner stands still
 // "pattern": "JUMP . LEFT" is a quick way to write cues: one word every "every" beats, a dot is a gap
 const cuesOf = l => l.cues ?? (l.pattern ?? '').split(/\s+/).filter(Boolean).map((m, i) => [(i + 1) * (l.every ?? 8), m]).filter(c => c[1] !== '.');
 export const distAt = (l, t) => { // metres run in level l by time t, standing still during a FREEZE
   let d = Math.min(Math.max(t, l.runStart), l.runEnd) - l.runStart;
-  for (const h of l.holds) d -= Math.min(Math.max(t - h, 0), HOLD * l.beat);
+  for (const [h, len] of l.holds) d -= Math.min(Math.max(t - h, 0), len);
   return Math.max(0, d) * l.speed;
 };
 export function buildTimeline(ep) {
@@ -14,10 +15,10 @@ export function buildTimeline(ep) {
   let t = 0, z = 0, poses = 0, saves = 0; const levels = [], cues = [];
   for (const [i, l] of ep.levels.entries()) {
     const start = t, runStart = start + (l.introBeats ?? (i ? 10 : 12)) * beat, runEnd = runStart + l.beats * beat, end = runEnd + (l.clearBeats ?? (i === last ? 12 : 8)) * beat;
-    const list = cuesOf(l), L = { ...l, speed: l.speed * (l.calm ? 1 : ep.pace ?? PACE), cues: list, index: i, beat, start, runStart, runEnd, end, z0: z, holds: list.filter(c => c[1] === 'FREEZE').map(c => runStart + c[0] * beat) };
+    const list = cuesOf(l), L = { ...l, speed: l.speed * (l.calm ? 1 : ep.pace ?? PACE), cues: list, index: i, beat, start, runStart, runEnd, end, z0: z, holds: list.filter(c => STOPS.includes(c[1])).map(c => [runStart + c[0] * beat, HOLDS[c[1]] * beat]) };
     L.z1 = z - distAt(L, runEnd); levels.push(L);
     for (const [b, move] of list) {
-      const ct = runStart + b * beat, c = { move, fig: move, t: ct, level: i, z: z - distAt(L, ct), lead: Math.max(2, l.notice ?? 2.6), hold: move === 'FREEZE' ? HOLD * beat : 0 };
+      const ct = runStart + b * beat, c = { move, fig: move, t: ct, level: i, z: z - distAt(L, ct), lead: Math.max(2, l.notice ?? 2.6), hold: (HOLDS[move] ?? 0) * beat };
       if (move === 'POSE') c.fig = ['POSE', 'POSE2', 'POSE3'][poses++ % 3];
       if (move === 'SAVE') { c.side = saves++ % 2 ? 'RIGHT' : 'LEFT'; if (c.side === 'RIGHT') c.fig = 'SAVE_R'; }
       if (move === 'LEFT' || move === 'RIGHT') c.side = move;

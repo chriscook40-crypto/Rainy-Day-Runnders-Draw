@@ -13,7 +13,7 @@ const move = createObstacles(stage, tl, world.build), hud = createHud(ep, tl);
 const bump = (t, c, w) => { const d = (t - c) / w; return Math.abs(d) < 1 ? Math.cos(d * Math.PI / 2) ** 2 : 0; };
 window.duration = tl.duration;
 window.draw = t => {
-  const l = levelAt(tl, t), moving = t >= l.runStart && t <= l.runEnd && !l.holds.some(h => t > h && t < h + 6 * tl.beat), z = l.z0 - distAt(l, t);
+  const l = levelAt(tl, t), moving = t >= l.runStart && t <= l.runEnd && !l.holds.some(([h, len]) => t > h && t < h + len), z = l.z0 - distAt(l, t);
   let x = 0, y = 1.75 + (moving ? Math.abs(Math.sin(t / tl.beat * Math.PI)) * .05 : 0); // small bounce only: avoids motion sickness
   for (const c of tl.cues) {
     if (c.move === 'JUMP') y += 1.15 * bump(t, c.t, .5);

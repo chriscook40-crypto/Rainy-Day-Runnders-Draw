@@ -28,11 +28,12 @@ export async function mixAudio(id, file) {
   if (ep.music === 'house') { // the full dance soundtrack instead of the simple beat
     const b = t => Math.round(t / tl.beat), slots = [], cards = [], sections = [];
     for (const l of tl.levels) { cards.push({ from: b(l.start), to: b(l.runStart), type: 'break', section: l.index }); (l.calm ? cards : slots).push({ move: 'RUN', type: 'end', from: b(l.runStart), to: b(l.runEnd), section: l.index }); sections.push({ ...l, from: b(l.runStart) }); cards.push({ from: b(l.runEnd), to: b(l.end), type: 'end', section: l.index }); }
-    return (await import('./dance-mix.mjs')).mixDance(ep, file, { R: { beat: tl.beat, slots, cards, sections, beats: b(tl.duration), duration: tl.duration, midnight: null }, voice, mutes: tl.cues.filter(c => c.hold).map(c => [c.t / tl.beat, (c.t + c.hold) / tl.beat]), fx: fx.map(({ t, name }) => ({ t, s: cache[name] ??= SFX[name]() })) });
+    return (await import('./dance-mix.mjs')).mixDance(ep, file, { R: { beat: tl.beat, slots, cards, sections, beats: b(tl.duration), duration: tl.duration, midnight: null }, voice, mutes: tl.cues.filter(c => c.move === 'FREEZE').map(c => [c.t / tl.beat, (c.t + c.hold) / tl.beat]), fx: fx.map(({ t, name }) => ({ t, s: cache[name] ??= SFX[name]() })) });
   }
   const music = new Float32Array(n), main = new Float32Array(n), talk = new Float32Array(n), B = tl.beat;
   const add = (b, t, s, g = 1) => { const i = Math.max(0, t * sr | 0); for (let j = 0; j < s.length && i + j < n; j++) b[i + j] += s[j] * g; };
-  if (ep.music) add(music, 0, load(`assets/audio/music/${ep.music}`), ep.musicVolume ?? .5);
+  if (ep.music === 'band') add(music, 0, (await import('./band.mjs')).towerMusic(tl), ep.musicVolume ?? .8); // real instruments
+  else if (ep.music) add(music, 0, load(`assets/audio/music/${ep.music}`), ep.musicVolume ?? .5);
   else { // simple built-in beat
     const kick = make(.25, t => .5 * Math.sin(TAU * (48 * t + 9 * (1 - Math.exp(-28 * t)))) * Math.exp(-11 * t)), hat = make(.05, t => .08 * noise() * Math.exp(-90 * t)), clap = make(.14, t => .12 * noise() * Math.exp(-28 * t));
     const roots = ep.roots ?? [110, 110, 87.3, 98], minor = ep.minor ? 1.2 : 1.25, tones = {}, T = (f, d, a, dec, sq) => tones[[f, d, a, dec, sq]] ??= tone(f, d, a, dec, sq);
@@ -48,7 +49,7 @@ export async function mixAudio(id, file) {
   }
   for (const { t, name } of fx) { const f = `assets/audio/sfx/${name}.mp3`; add(main, t, fs.existsSync(f) ? load(f) : (cache[name] ??= SFX[name]())); }
   for (const { t, name } of voice) add(talk, t, load(`assets/audio/voice/${name}.mp3`), 1.25);
-  const still = Float32Array.from({ length: n / 4410 + 2 }, (_, i) => tl.cues.some(c => c.hold && i * .1 >= c.t && i * .1 < c.t + c.hold) ? .12 : 1); // music stops for FREEZE
+  const still = Float32Array.from({ length: n / 4410 + 2 }, (_, i) => tl.cues.some(c => c.move === 'FREEZE' && i * .1 >= c.t && i * .1 < c.t + c.hold) ? .12 : 1); // music stops for FREEZE
   let env = 0; const pcm = Buffer.alloc(n * 2); // music dips whenever someone speaks
   for (let i = 0; i < n; i++) { env = Math.max(Math.abs(talk[i]) > .02 ? 1 : 0, env - 1 / (sr * .35)); const v = Math.tanh(music[i] * still[i / 4410 | 0] * (1 - .6 * env) + main[i] * (1 - .3 * env) + talk[i]) * .92; pcm.writeInt16LE(v * 32767 | 0, i * 2); }
   const h = Buffer.alloc(44); h.write('RIFF'); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(sr, 24); h.writeUInt32LE(sr * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);

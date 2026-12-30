@@ -11,10 +11,12 @@ P.FREEZE=[[50,14],[[50,28,50,60],[50,32,32,46,32,64],[50,32,68,46,68,64],[50,60,
 P.SWIM=[[50,22],[[50,36,50,64],[50,38,28,26,6,40],[50,38,72,26,94,40],[50,64,36,78,40,96],[50,64,64,78,60,96]]];
 P.POSE2=[[50,18],[[50,32,50,62],[50,36,24,36,18,10],[50,36,76,36,82,10],[50,62,40,78,40,96],[50,62,60,78,60,96]]];
 P.POSE3=[[40,18],[[42,32,48,60],[42,36,20,46,34,62],[42,36,66,24,90,8],[48,60,30,74,14,94],[48,60,72,72,86,94]]];
+P.BALANCE=[[50,14],[[50,28,50,56],[50,34,28,30,6,34],[50,34,72,30,94,34],[50,56,50,76,50,96],[50,56,70,62,54,76]]];
+P.BOSS=P.PUNCH;
 const flip=([h,l])=>[[100-h[0],h[1]],l.map(q=>q.map((v,i)=>i%2?v:100-v))];
 P.SAVE_R=flip(P.SAVE);
 P.RIGHT=[[66,16],P.LEFT[1].map(l=>l.map((v,i)=>i%2?v:100-v))];
 export const fig=(n,c='#fff')=>`<svg viewBox="0 0 100 100"><circle cx=${P[n][0][0]} cy=${P[n][0][1]} r=9 fill="${c}"/>${P[n][1].map(l=>`<polyline points="${l}" fill=none stroke="${c}" stroke-width=10 stroke-linecap=round stroke-linejoin=round />`).join('')}</svg>`;
 // Move colours never change between episodes.
-export const COLOUR = { JUMP: '#0077e6', DUCK: '#e8590c', LEFT: '#8a2be2', RIGHT: '#8a2be2', KICK: '#d6004b', PUNCH: '#c22a00', POSE: '#0b8a5a', SAVE: '#007a8a', FREEZE: '#33415c', SWIM: '#0057b8' };
-export const WORD = { POSE: 'POSE!', SAVE: 'SAVE!' };
+export const COLOUR = { JUMP: '#0077e6', DUCK: '#e8590c', LEFT: '#8a2be2', RIGHT: '#8a2be2', KICK: '#d6004b', PUNCH: '#c22a00', POSE: '#0b8a5a', SAVE: '#007a8a', FREEZE: '#33415c', SWIM: '#0057b8', BALANCE: '#00748a', BOSS: '#c22a00' };
+export const WORD = { POSE: 'POSE!', SAVE: 'SAVE!', BOSS: 'PUNCH!' };

@@ -1,0 +1,369 @@
+{
+ "bass": [
+  {
+   "file": "bass-0.ogg",
+   "midi": 45.37
+  },
+  {
+   "file": "bass-1.ogg",
+   "midi": 33.88
+  },
+  {
+   "file": "bass-2.ogg",
+   "midi": 58.87
+  },
+  {
+   "file": "bass-3.ogg",
+   "midi": 35.83
+  },
+  {
+   "file": "bass-5.ogg",
+   "midi": 38.06
+  },
+  {
+   "file": "bass-7.ogg",
+   "midi": 39.97
+  },
+  {
+   "file": "bass-8.ogg",
+   "midi": 52.01
+  },
+  {
+   "file": "bass-9.ogg",
+   "midi": 30.01
+  },
+  {
+   "file": "bass-10.ogg",
+   "midi": 41.82
+  },
+  {
+   "file": "bass-11.ogg",
+   "midi": 30.74
+  },
+  {
+   "file": "bass-12.ogg",
+   "midi": 43.6
+  },
+  {
+   "file": "bass-13.ogg",
+   "midi": 55.94
+  }
+ ],
+ "clap": [
+  {
+   "file": "clap-0.ogg"
+  },
+  {
+   "file": "clap-1.ogg"
+  },
+  {
+   "file": "clap-2.ogg"
+  }
+ ],
+ "crash": [
+  {
+   "file": "crash-0.ogg"
+  },
+  {
+   "file": "crash-1.ogg"
+  }
+ ],
+ "glock": [
+  {
+   "file": "glock-0.ogg",
+   "midi": 84.12
+  },
+  {
+   "file": "glock-1.ogg",
+   "midi": 96.15
+  },
+  {
+   "file": "glock-2.ogg",
+   "midi": 108.24
+  },
+  {
+   "file": "glock-4.ogg",
+   "midi": 91.12
+  },
+  {
+   "file": "glock-5.ogg",
+   "midi": 103.16
+  }
+ ],
+ "hat": [
+  {
+   "file": "hat-0.ogg"
+  },
+  {
+   "file": "hat-1.ogg"
+  }
+ ],
+ "kick": [
+  {
+   "file": "kick-0.ogg"
+  },
+  {
+   "file": "kick-1.ogg"
+  }
+ ],
+ "marimba": [
+  {
+   "file": "marimba-0.ogg",
+   "midi": 59.02
+  },
+  {
+   "file": "marimba-1.ogg",
+   "midi": 83.0
+  },
+  {
+   "file": "marimba-2.ogg",
+   "midi": 47.96
+  },
+  {
+   "file": "marimba-3.ogg",
+   "midi": 72.04
+  },
+  {
+   "file": "marimba-4.ogg",
+   "midi": 96.0
+  },
+  {
+   "file": "marimba-5.ogg",
+   "midi": 40.97
+  },
+  {
+   "file": "marimba-6.ogg",
+   "midi": 65.0
+  },
+  {
+   "file": "marimba-7.ogg",
+   "midi": 88.98
+  },
+  {
+   "file": "marimba-8.ogg",
+   "midi": 55.0
+  },
+  {
+   "file": "marimba-9.ogg",
+   "midi": 78.98
+  }
+ ],
+ "shaker": [
+  {
+   "file": "shaker-0.ogg"
+  },
+  {
+   "file": "shaker-1.ogg"
+  },
+  {
+   "file": "shaker-2.ogg"
+  },
+  {
+   "file": "shaker-3.ogg"
+  }
+ ],
+ "snare": [
+  {
+   "file": "snare-0.ogg"
+  },
+  {
+   "file": "snare-1.ogg"
+  },
+  {
+   "file": "snare-2.ogg"
+  },
+  {
+   "file": "snare-3.ogg"
+  }
+ ],
+ "tom": [
+  {
+   "file": "tom-0.ogg"
+  },
+  {
+   "file": "tom-1.ogg"
+  }
+ ],
+ "trombone": [
+  {
+   "file": "trombone-0.ogg",
+   "midi": 33.88
+  },
+  {
+   "file": "trombone-1.ogg",
+   "midi": 45.86
+  },
+  {
+   "file": "trombone-2.ogg",
+   "midi": 58.03
+  },
+  {
+   "file": "trombone-3.ogg",
+   "midi": 61.81
+  },
+  {
+   "file": "trombone-4.ogg",
+   "midi": 41.4
+  },
+  {
+   "file": "trombone-5.ogg",
+   "midi": 52.88
+  },
+  {
+   "file": "trombone-6.ogg",
+   "midi": 65.1
+  }
+ ],
+ "trumpet": [
+  {
+   "file": "trumpet-0.ogg",
+   "midi": 56.86
+  },
+  {
+   "file": "trumpet-1.ogg",
+   "midi": 81.2
+  },
+  {
+   "file": "trumpet-2.ogg",
+   "midi": 69.97
+  },
+  {
+   "file": "trumpet-3.ogg",
+   "midi": 60.18
+  },
+  {
+   "file": "trumpet-4.ogg",
+   "midi": 84.09
+  },
+  {
+   "file": "trumpet-5.ogg",
+   "midi": 74.18
+  },
+  {
+   "file": "trumpet-6.ogg",
+   "midi": 63.03
+  },
+  {
+   "file": "trumpet-7.ogg",
+   "midi": 53.15
+  },
+  {
+   "file": "trumpet-8.ogg",
+   "midi": 64.93
+  },
+  {
+   "file": "trumpet-9.ogg",
+   "midi": 77.11
+  },
+  {
+   "file": "trumpet-10.ogg",
+   "midi": 67.1
+  }
+ ],
+ "tuba": [
+  {
+   "file": "tuba-0.ogg",
+   "midi": 33.73
+  },
+  {
+   "file": "tuba-1.ogg",
+   "midi": 45.93
+  },
+  {
+   "file": "tuba-2.ogg",
+   "midi": 57.92
+  },
+  {
+   "file": "tuba-3.ogg",
+   "midi": 49.92
+  },
+  {
+   "file": "tuba-4.ogg",
+   "midi": 62.01
+  },
+  {
+   "file": "tuba-5.ogg",
+   "midi": 38.68
+  },
+  {
+   "file": "tuba-6.ogg",
+   "midi": 41.2
+  },
+  {
+   "file": "tuba-7.ogg",
+   "midi": 52.98
+  }
+ ],
+ "violin": [
+  {
+   "file": "violin-1.ogg",
+   "midi": 69.01
+  },
+  {
+   "file": "violin-2.ogg",
+   "midi": 58.93
+  },
+  {
+   "file": "violin-3.ogg",
+   "midi": 83.0
+  },
+  {
+   "file": "violin-4.ogg",
+   "midi": 72.11
+  },
+  {
+   "file": "violin-5.ogg",
+   "midi": 61.87
+  },
+  {
+   "file": "violin-6.ogg",
+   "midi": 86.13
+  },
+  {
+   "file": "violin-7.ogg",
+   "midi": 75.91
+  },
+  {
+   "file": "violin-8.ogg",
+   "midi": 65.96
+  },
+  {
+   "file": "violin-10.ogg",
+   "midi": 79.26
+  }
+ ],
+ "xylo": [
+  {
+   "file": "xylo-0.ogg",
+   "midi": 72.12
+  },
+  {
+   "file": "xylo-1.ogg",
+   "midi": 84.15
+  },
+  {
+   "file": "xylo-2.ogg",
+   "midi": 96.17
+  },
+  {
+   "file": "xylo-3.ogg",
+   "midi": 108.16
+  },
+  {
+   "file": "xylo-4.ogg",
+   "midi": 67.12
+  },
+  {
+   "file": "xylo-5.ogg",
+   "midi": 79.14
+  },
+  {
+   "file": "xylo-6.ogg",
+   "midi": 91.16
+  },
+  {
+   "file": "xylo-7.ogg",
+   "midi": 103.21
+  }
+ ]
+}
