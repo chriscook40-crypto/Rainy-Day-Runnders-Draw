@@ -1,0 +1,21 @@
+{
+  "title": "ESCAPE THE MEGASHARK",
+  "screenTitle": "Escape the Megashark",
+  "mission": "Something huge is behind you. Run for the surface!",
+  "world": "ocean", "bpm": 130, "chaser": true, "minor": true, "roots": [98, 98, 77.8, 87.3],
+  "voice": {"opening": ["ocean-start", "start-space", "easier"], "win": "shark-win"},
+  "levels": [
+    {"name": "Coral reef", "mood": "reef", "speed": 7.5, "beats": 128, "every": 10, "notice": 3.2, "introBeats": 34, "clearBeats": 24, "shark": [84], "after": "What was that shadow? Breathe in… and out",
+     "pattern": "JUMP LEFT JUMP RIGHT DUCK JUMP LEFT DUCK RIGHT JUMP DUCK"},
+    {"name": "Kelp forest", "mood": "reef", "speed": 8.5, "beats": 168, "every": 8, "notice": 3, "newMove": "SWIM", "shark": [60, 128], "clearBeats": 24, "story": "Big swimming arms through the bubble rings", "after": "Quick, hide in the shipwreck! Breathe in… and out", "lines": ["shark-near"],
+     "pattern": "SWIM JUMP LEFT . SWIM RIGHT DUCK . JUMP SWIM LEFT RIGHT . DUCK SWIM JUMP . SWIM DUCK"},
+    {"name": "Shipwreck", "mood": "wreck", "speed": 9, "beats": 184, "every": 8, "notice": 3, "newMove": "FREEZE", "clearBeats": 26, "story": "Stay still, and the shark can't see you", "after": "It's found the way in! Breathe in… and out", "lines": ["shark-near"],
+     "pattern": "JUMP DUCK FREEZE . LEFT RIGHT SWIM . DUCK JUMP FREEZE . POSE LEFT RIGHT . FREEZE . SWIM JUMP DUCK"},
+    {"name": "Dark trench", "mood": "trench", "speed": 10, "beats": 200, "every": 8, "notice": 2.8, "newMove": "PUNCH", "shark": [100], "clearBeats": 28, "story": "Smash the crates out of your way", "after": "I can see the light! Breathe in… and out", "lines": ["faster", "shark-near"],
+     "pattern": "PUNCH LEFT JUMP . RIGHT SWIM PUNCH . DUCK FREEZE . JUMP PUNCH LEFT . POSE RIGHT SWIM . DUCK PUNCH JUMP SWIM"},
+    {"name": "Final race", "mood": "surface", "speed": 11.5, "beats": 212, "every": 7, "notice": 2.6, "clearBeats": 26, "shark": [40, 150], "story": "This is it. Give it everything!", "win": "You escaped!", "after": "The megashark only wanted a friend", "lines": ["shark-close", "nearly"],
+     "pattern": "SWIM LEFT JUMP DUCK . RIGHT PUNCH SWIM LEFT . FREEZE . JUMP RIGHT SWIM . PUNCH DUCK JUMP . LEFT SWIM RIGHT . POSE PUNCH JUMP SWIM"},
+    {"name": "Cool-down", "mood": "surface", "speed": 3.5, "beats": 150, "introBeats": 6, "clearBeats": 14, "story": "Float gently now",
+     "calm": [[0, "March gently on the spot", "RUN", "cool-down"], [30, "Breathe in… and out", "FREEZE", "breathe"], [56, "Reach up high", "POSE", "stretch"], [80, "Slow swimming arms", "SWIM"], [104, "Slow marching", "RUN"], [126, "Breathe in… and out", "FREEZE", "breathe"]]}
+  ]
+}

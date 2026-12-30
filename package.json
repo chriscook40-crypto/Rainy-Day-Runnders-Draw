@@ -1,0 +1,12 @@
+{
+  "name": "rainy-day-runners",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "stills": "node tools/render.mjs --stills",
+    "render": "node tools/render.mjs",
+    "voice": "python3 tools/voice.py"
+  },
+  "dependencies": { "@fontsource/inter": "5.2.6", "playwright": "1.63.0", "three": "0.180.0" }
+}

@@ -1,0 +1,54 @@
+name: Make video
+run-name: Make video - ${{ inputs.episode }} (${{ inputs.quality }}p)
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: Episode folder name, required: true, default: 000-night-match-pilot}
+      quality: {description: Picture size (720 = quick test), type: choice, options: ['720', '1080', '2160'], default: '1080'}
+      machines: {description: How many computers share the work (2 to 20), required: true, default: '8'}
+permissions: {contents: read}
+env: {EPISODE: "${{ inputs.episode }}", QUALITY: "${{ inputs.quality }}", MACHINES: "${{ inputs.machines }}"}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {shards: "${{ steps.s.outputs.shards }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/check.mjs "$EPISODE"
+      - id: s
+        run: node -e 'const n=Math.min(20,Math.max(2,parseInt(process.env.MACHINES)||8));console.log("shards="+JSON.stringify(Array.from({length:n},(_,i)=>`${i+1}/${n}`)))' >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, matrix: {shard: "${{ fromJSON(needs.plan.outputs.shards) }}"}}
+    env: {SHARD: "${{ matrix.shard }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci && npx playwright install --with-deps --only-shell chromium
+      - run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: node tools/render.mjs --episode "$EPISODE" --height "$QUALITY" --shard "$SHARD"
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ strategy.job-index }}", path: out/part-*.mp4, retention-days: 1, compression-level: 0}
+  finish:
+    needs: draw
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: part-*, path: parts, merge-multiple: true}
+      - run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Join picture and sound
+        run: |
+          node tools/mix.mjs "$EPISODE" audio.wav
+          for f in parts/part-*.mp4; do echo "file '$f'"; done > list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -i audio.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "$EPISODE.mp4"
+          ffprobe -v error -show_entries format=duration,size "$EPISODE.mp4"
+      - name: Put it on the Releases page
+        run: gh release create "$EPISODE-${QUALITY}p-run$GITHUB_RUN_NUMBER" "$EPISODE.mp4" --title "$EPISODE (${QUALITY}p)" --notes "Tap the .mp4 below to download it to your phone, then upload it in the YouTube app."
+      - name: Flash safety check (if this is red, do not publish the video)
+        run: python3 tools/flash-check.py "$EPISODE.mp4"

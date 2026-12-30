@@ -1,0 +1,27 @@
+/* Drawn at 1920 x 1080 and scaled. Must read from three metres away. */
+*{box-sizing:border-box}
+body{margin:0;width:1920px;height:1080px;overflow:hidden;position:relative;font:900 40px Inter,sans-serif;color:#fff}
+canvas,#full{position:absolute;inset:0}
+body>div,body>svg{position:absolute}
+.running #full,body:not(.running)>:not(#full):not(canvas),body:not(.cue) .c{display:none!important}
+#bar{left:120px;right:120px;top:44px;height:40px;border:6px solid #fff;border-radius:30px;background:#0c1236aa}
+#fill{height:100%;border-radius:20px;background:#ffd400}
+#ball{position:absolute;top:-22px;width:70px;height:70px;margin-left:-35px}
+.pill{background:#0c1236cc;border-radius:22px;padding:8px 24px;font-size:42px;top:112px}
+#lvl{left:120px}#dist{right:120px}#easy{top:auto;bottom:50px;right:70px;font-size:32px}
+#card{left:50%;top:112px;width:226px;height:248px;margin-left:-113px;border:7px solid #fff;border-radius:32px;text-align:center}
+#card svg{height:156px;margin-top:6px}#card b{display:block;font-size:46px;line-height:50px}
+#ring{left:50%;top:93px;margin-left:-132px}
+#guide{left:70px;bottom:50px;width:240px;height:290px;border-radius:30px;background:#0009;text-align:center;padding-top:14px;font-size:32px}#guide svg{height:210px}
+.arrow{display:none;top:400px;width:300px;height:300px}.arrow path{fill:none;stroke:#fff;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #8a2be2)}
+#LEFT{left:330px}#RIGHT{right:330px}
+#full{background:#0c1236d9;text-align:center}
+#full h1{margin:90px 0 50px;font-size:120px;line-height:1.1}#full p{margin:0;position:absolute;bottom:60px;width:100%;font-size:60px}#full big{font-size:120px;line-height:1}
+.moves,.map{display:flex;flex-wrap:wrap;justify-content:center;gap:36px;padding:0 100px}
+.moves div{position:relative;width:300px;height:400px;border:10px solid #fff;border-radius:44px}.moves svg{height:270px;margin-top:16px}.moves b{display:block;font-size:58px}
+.moves .new{border-color:#ffd400}.moves em{position:absolute;left:0;right:0;bottom:-74px;font-style:normal;color:#ffd400;font-size:46px}
+.map div{width:380px;height:240px;border:9px solid #fff;border-radius:34px;background:#26356e}.map svg,.map i{display:block;margin:12px auto 0;height:120px;font-size:100px;line-height:120px;font-style:normal}
+.map .done{background:#23883a}.map .next{border-color:#ffd400;background:#8a2be2}
+#chaser{position:absolute;top:-34px;width:130px;margin-left:-65px}
+#calm{display:none;left:50%;top:230px;width:900px;margin-left:-450px;text-align:center;font-size:74px;background:#0c1236b3;border-radius:50px;padding:20px 30px 40px}#calm svg{height:360px}
+#full .title{margin-top:150px;font-size:150px;color:#ffd400}#full h2{margin:0 160px;font-size:66px;line-height:1.25}
