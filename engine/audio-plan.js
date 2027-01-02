@@ -5,7 +5,7 @@ export function audioPlan(ep) {
   const tl = buildTimeline(ep), voice = [], fx = [], b = tl.beat, say = (t, name) => voice.push({ t, name }); let praise = 0;
   const active = tl.levels.filter(l => !l.calm), final = active.at(-1), lines = ep.voice ?? {};
   for (const l of tl.levels) {
-    if (l.index === 0) { let at = .2; for (const x of lines.opening ?? ['start-space']) { say(at, x); at += 3.4; } }
+    if (l.index === 0) { let at = .2; for (const x of lines.opening ?? ['start-space']) { say(at, x); at += x === 'easier' ? 4.2 : 3.4; } }
     else if (!l.calm) { say(l.start + .1, l === final && active.length > 2 ? 'final-level' : `level-${l.number ?? l.index + 1}`); }
     if (!l.calm) ['count-3', 'count-2', 'count-1', 'count-go'].forEach((c, i) => say(l.runStart - (3 - i) * b, c)); // matches the numbers on screen
     for (const [at, , , line] of l.calm ?? []) if (line) say(l.runStart + at * b, line);

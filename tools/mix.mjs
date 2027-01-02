@@ -32,7 +32,7 @@ export async function mixAudio(id, file) {
   }
   const music = new Float32Array(n), main = new Float32Array(n), talk = new Float32Array(n), B = tl.beat;
   const add = (b, t, s, g = 1) => { const i = Math.max(0, t * sr | 0); for (let j = 0; j < s.length && i + j < n; j++) b[i + j] += s[j] * g; };
-  if (ep.music === 'band') add(music, 0, (await import('./band.mjs')).towerMusic(tl), ep.musicVolume ?? .8); // real instruments
+  if (ep.music === 'band') add(music, 0, (await import('./band.mjs')).towerMusic(tl, ep.musicShift), ep.musicVolume ?? .8); // real instruments
   else if (ep.music) add(music, 0, load(`assets/audio/music/${ep.music}`), ep.musicVolume ?? .5);
   else { // simple built-in beat
     const kick = make(.25, t => .5 * Math.sin(TAU * (48 * t + 9 * (1 - Math.exp(-28 * t)))) * Math.exp(-11 * t)), hat = make(.05, t => .08 * noise() * Math.exp(-90 * t)), clap = make(.14, t => .12 * noise() * Math.exp(-28 * t));

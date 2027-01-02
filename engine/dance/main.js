@@ -4,7 +4,7 @@ import { createDancers } from './dancers.js';
 import { createDanceHud } from './hud.js';
 export async function start(ep) {
   const R = buildRoutine(ep), stage = createStage(); document.body.className = 'dance running cue';
-  for (const c of [stage.cam, stage.mir]) { c.fov = 40; c.updateProjectionMatrix(); }
+  for (const c of [stage.cam, stage.mir]) { c.fov = window.short?.fov ?? 40; c.updateProjectionMatrix(); }
   const world = (await import(`../worlds/${ep.world}.js`)).create(stage, R), dance = createDancers(stage, R), hud = createDanceHud(ep, R);
   window.duration = R.duration; window.danceTest = { stage, dance, R }; // used by tools/dance-check.mjs
   window.draw = t => {

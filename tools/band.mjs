@@ -39,8 +39,8 @@ export function towerBar(play, t, beat, bar, part, level = 1) { // part: calm | 
   if (level > 1) [1, 3, 5, 7].forEach(i => ch.forEach(m => play('violin', t + i * e, m + 12, .5))); if (bar % 8 === 0) play('crash', t, null, .7); if (bar % 4 === 3) [3, 3.25, 3.5, 3.75].forEach((b, i) => play('tom', t + b * beat, null, .5 + i * .12));
 }
 // Whole soundtrack: grows level by level, turns into the boss tune, then stops for three punches
-export function towerMusic(tl) {
-  const beat = tl.beat, B = beat * 4, { play, finish } = band(tl.duration), stab = (t, ms, v = 1) => { play('tuba', t, ms[0], 1.1 * v, .5); play('trombone', t, ms[0] + 12, 1.1 * v, .5); ms.slice(1).forEach(m => play('trumpet', t, m + 12, .7 * v, .5)); play('kick', t, null, 1.2); play('snare', t); };
+export function towerMusic(tl, shift = 0) { // shift: the same tune in another key
+  const beat = tl.beat, B = beat * 4, { play: play0, finish } = band(tl.duration), play = (n, t, m, ...r) => play0(n, t, m == null ? m : m + shift, ...r), stab = (t, ms, v = 1) => { play('tuba', t, ms[0], 1.1 * v, .5); play('trombone', t, ms[0] + 12, 1.1 * v, .5); ms.slice(1).forEach(m => play('trumpet', t, m + 12, .7 * v, .5)); play('kick', t, null, 1.2); play('snare', t); };
   for (const l of tl.levels) {
     for (let t = l.runStart - B, k = 3; t >= l.start - .01; t -= B, k += 3) towerBar(play, t, beat, k % 4, t > l.runStart - 2.5 * B ? 'intro' : 'calm');
     const boss = tl.cues.find(c => c.level === l.index && c.move === 'BOSS'), run = Math.round((l.runEnd - l.runStart) / B);

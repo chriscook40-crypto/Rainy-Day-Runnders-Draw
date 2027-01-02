@@ -7,10 +7,10 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 export function createStage() {
-const px=devicePixelRatio, W=Math.round(1920*px), H=Math.round(1080*px);
-const R=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setPixelRatio(px);R.setSize(1920,1080);R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;document.body.prepend(R.domElement);
+const px=devicePixelRatio, up=window.short, [w0,h0]=up?[1080,1920]:[1920,1080], W=Math.round(w0*px), H=Math.round(h0*px);
+const R=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setPixelRatio(px);R.setSize(w0,h0);R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;document.body.prepend(R.domElement);
 const S=new T.Scene();
-const cam=new T.PerspectiveCamera(68,16/9,.1,400),mir=cam.clone();
+const cam=new T.PerspectiveCamera(up?.fov??68,w0/h0,.1,400),mir=cam.clone();
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
 const tex=(c,rx=1,ry=1,srgb=0)=>{const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t};

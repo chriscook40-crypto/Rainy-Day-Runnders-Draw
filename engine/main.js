@@ -6,7 +6,9 @@ import { createHud } from './hud.js';
 const id = new URLSearchParams(location.search).get('episode');
 const ep = await (await fetch(`/episodes/${id}/episode.json`)).json();
 await document.fonts.load('900 40px Inter');
-if (ep.mode === 'dance') { await (await import('./dance/main.js')).start(ep); draw(0); window.ready = true; } else {
+const short = new URLSearchParams(location.search).get('short'); // an upright 1080 x 1920 clip: see episodes/ID/shorts.json
+if (short) { window.short = (await (await fetch(`/episodes/${id}/shorts.json`)).json()).find(s => s.name === short); if (!window.short) throw Error('No short called ' + short); }
+if (ep.mode === 'dance') { await (await import('./dance/main.js')).start(ep); draw(0); if (!window.short) window.ready = true; } else {
 const tl = buildTimeline(ep), stage = createStage();
 const world = (await import(`./worlds/${ep.world}.js`)).create(stage, ep);
 const move = createObstacles(stage, tl, world.build), hud = createHud(ep, tl);
@@ -24,5 +26,6 @@ window.draw = t => {
   Object.assign(stage.view, { x, y, z });
   world.update(t, z, tl.beat, l); move(t); stage.render(t, world.hide, world.dry); hud(t, z);
 };
-draw(0); window.ready = true;
+draw(0); if (!window.short) window.ready = true;
 }
+if (window.short) (await import('./short.js')).start(window.short);

@@ -1,0 +1,226 @@
+{
+ "title": "NEW YEAR, SAME KNEES",
+ "screenTitle": "New Year, Same Knees",
+ "mission": "The alarm clock thinks it's in charge this year. Go and tell it otherwise.",
+ "introNote": "A gentle one. Clear some space and go at your own pace.<br>Knees not keen on jumping? Step it instead.",
+ "world": "city-morning",
+ "bpm": 120,
+ "music": "band",
+ "musicShift": -2,
+ "musicVolume": 1,
+ "marker": "runner",
+ "clockStart": 301,
+ "voice": {
+  "opening": [
+   "start-space",
+   "easier",
+   "start-jog"
+  ],
+  "win": "finish"
+ },
+ "levels": [
+  {
+   "name": "Just getting going",
+   "mood": "dawn",
+   "speed": 7,
+   "beats": 152,
+   "every": 9,
+   "notice": 3.2,
+   "introBeats": 32,
+   "clearBeats": 24,
+   "after": "That's the hardest bit done. Breathe in… and out",
+   "pattern": "LEFT RIGHT DUCK . LEFT JUMP RIGHT DUCK . LEFT RIGHT JUMP DUCK LEFT RIGHT"
+  },
+  {
+   "name": "Kick out Christmas",
+   "mood": "morning",
+   "speed": 8,
+   "beats": 176,
+   "every": 8,
+   "notice": 3,
+   "newMove": "KICK",
+   "clearBeats": 24,
+   "story": "Boot the last of the pudding down the road",
+   "after": "Something up ahead is ringing… Breathe in… and out",
+   "pattern": "KICK LEFT RIGHT . KICK DUCK LEFT RIGHT . KICK JUMP DUCK KICK . LEFT POSE RIGHT KICK . DUCK KICK"
+  },
+  {
+   "name": "Biscuit tin alley",
+   "mood": "bright",
+   "speed": 8.5,
+   "beats": 192,
+   "every": 8,
+   "notice": 3,
+   "newMove": "PUNCH",
+   "clearBeats": 24,
+   "story": "Punch through the empty tins. No, we don't know who ate them",
+   "after": "Over the bridge. Mind the lights! Breathe in… and out",
+   "pattern": "PUNCH LEFT RIGHT . PUNCH DUCK KICK . BALANCE . PUNCH LEFT RIGHT DUCK . POSE PUNCH JUMP . KICK LEFT RIGHT PUNCH"
+  },
+  {
+   "name": "The sensible bridge",
+   "mood": "bridge",
+   "speed": 9,
+   "beats": 192,
+   "every": 8,
+   "notice": 2.9,
+   "newMove": "BALANCE",
+   "showMoves": [
+    "BALANCE",
+    "FREEZE",
+    "KICK",
+    "PUNCH",
+    "DUCK"
+   ],
+   "clearBeats": 28,
+   "story": "One foot up. Hold on to a chair if you like",
+   "after": "It knows you're coming. Breathe in… and out",
+   "pattern": "BALANCE . LEFT RIGHT FREEZE . KICK DUCK . BALANCE . PUNCH LEFT RIGHT . FREEZE . JUMP KICK . BALANCE"
+  },
+  {
+   "name": "Wake-up call",
+   "mood": "gold",
+   "speed": 10,
+   "beats": 216,
+   "notice": 2.7,
+   "newMove": "BOSS",
+   "showMoves": [
+    "BOSS",
+    "PUNCH",
+    "KICK",
+    "DUCK",
+    "BALANCE"
+   ],
+   "clearBeats": 28,
+   "story": "Something big, round and loud is waiting",
+   "win": "Snoozed!",
+   "after": "Five more minutes. You've earned them",
+   "lines": [
+    "nearly"
+   ],
+   "cues": [
+    [
+     8,
+     "LEFT"
+    ],
+    [
+     16,
+     "DUCK"
+    ],
+    [
+     24,
+     "PUNCH"
+    ],
+    [
+     32,
+     "RIGHT"
+    ],
+    [
+     40,
+     "KICK"
+    ],
+    [
+     52,
+     "BALANCE"
+    ],
+    [
+     64,
+     "JUMP"
+    ],
+    [
+     72,
+     "LEFT"
+    ],
+    [
+     80,
+     "PUNCH"
+    ],
+    [
+     92,
+     "FREEZE"
+    ],
+    [
+     108,
+     "RIGHT"
+    ],
+    [
+     116,
+     "DUCK"
+    ],
+    [
+     124,
+     "KICK"
+    ],
+    [
+     132,
+     "LEFT"
+    ],
+    [
+     140,
+     "PUNCH"
+    ],
+    [
+     148,
+     "RIGHT"
+    ],
+    [
+     156,
+     "DUCK"
+    ],
+    [
+     184,
+     "BOSS"
+    ],
+    [
+     202,
+     "KICK"
+    ]
+   ]
+  },
+  {
+   "name": "Cool-down",
+   "mood": "morning",
+   "speed": 3.5,
+   "beats": 140,
+   "introBeats": 8,
+   "clearBeats": 16,
+   "story": "Lovely. Nice and slow now",
+   "calm": [
+    [
+     0,
+     "Walk it off on the spot",
+     "RUN",
+     "cool-down"
+    ],
+    [
+     28,
+     "Breathe in… and out",
+     "FREEZE",
+     "breathe"
+    ],
+    [
+     54,
+     "Reach up high",
+     "POSE",
+     "stretch"
+    ],
+    [
+     80,
+     "Big, slow arm circles",
+     "SWIM"
+    ],
+    [
+     104,
+     "Roll your shoulders",
+     "FREEZE"
+    ],
+    [
+     122,
+     "Breathe in… and out",
+     "FREEZE",
+     "breathe"
+    ]
+   ]
+  }
+ ]
+}
